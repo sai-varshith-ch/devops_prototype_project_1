@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: fastapi
+spec:
+   replicas: 2
+
+   selector:
+     matchLabels:
+       app: fastapi
+
+   template:
+     metadata:
+       labels:
+         app: fastapi
+
+     spec:
+       containers:
+       - name: fastapi
+         image: fastapi-k8s:v12
+
+         ports:
+         - containerPort: 8000
+
+         imagePullPolicy: Never
+
+         env:
+           - name: DB_USER
+             valueFrom:
+               secretKeyRef:
+                 name: db-credentials
+                 key: username
+           - name: DB_PASS
+             valueFrom:
+               secretKeyRef:
+                 name: db-credentials
+                 key: password
+           - name: DB_NAME
+             valueFrom:
+               secretKeyRef:
+                 name: db-credentials
+                 key: dbname
+           - name: REDIS_HOST
+             value: "redis"
+
+         resources:
+           requests:
+             cpu: "100m" # 0.1 Core (Guaranteed to the pod)
+             memory: "128Mi"
+           limits:
+             cpu: "500m" #0.5 Core (Maximum the pod can use)
+             memory: "256Mi"
+
+         livenessProbe:
+           httpGet:
+             path: /health
+             port: 8000
+           initialDelaySeconds: 5
+           periodSeconds: 10
+
+         readinessProbe:
+           httpGet:
+             path: /health
+             port: 8000
+           initialDelaySeconds: 5
+           periodSeconds: 5
+

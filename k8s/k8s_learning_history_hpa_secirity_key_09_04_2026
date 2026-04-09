@@ -1,0 +1,107 @@
+    1  sudo apt update && sudo apt upgrade -y
+    2  curl -sfL https://get.k3s.io | sh -
+    3  sudo kubectl get nodes
+    4  sudo kubectl get pods -A
+    5  sudo kubectl create deployment nginx --image=nginx
+    6  sudo kubectl expose deployment nginx --type=NodePort --port=80
+    7  sudo kubectl get svc
+    8  ip addr show eth0
+    9  sudo kubectl get nodes
+   10  sudo kubectl get pods
+   11  sudo kubectl get pods -A
+   12  sudo apt update
+   13  sudo apt install docker.io -y
+   14  sudo usermod -aG docker $USER
+   15  exit
+   16  cd ~
+   17  ls
+   18  cd projects
+   19  ls
+   20  cd fastapi-k8s/
+   21  ls
+   22  cd ..
+   23  cd k8s/
+   24  ls
+   25  kubectl get pods
+   26  kubectl logs -f deployment/fastapi
+   27  cd ..
+   28  cd fastapi-k8s/
+   29  ls
+   30  nano app.py
+   31  docker build -t fastapi-k8sapi-k8s:v9 .
+   32  docker save fastapi-k8s:v9 | sudo k3s ctr images import -
+   33  docker images
+   34  docker build -t fastapi-k8sapi:v9 .
+   35  docker save fastapi-k8s:v9 | sudo k3s ctr images import -
+   36  docker images
+   37  docker build -t fastapi-k8:v9 .
+   38  docker save fastapi-k8s:v9 | sudo k3s ctr images import -
+   39  docker images
+   40  docker build -t fastapi-k8s:v9 .
+   41  docker save fastapi-k8s:v9 | sudo k3s ctr images import -
+   42  cd ..
+   43  cd k8s/
+   44  ls
+   45  nano fastapi-deployment.yaml 
+   46  kubectl apply -f fastapi-deployment.yaml
+   47  kubectl get pods
+   48  kubectl exec -it redis-8f4bb65c-qsprr -- redis-cli
+   49  kubectl get pods
+   50  kubectl exec -it redis-8f4bb65c-qsprr -- redis-cli
+   51  kubectl create secret generic db-credentials \ --from-literal=username=fastapi_user \ --from-literal=password=fastapi_pass \ --from-literal=dbname=fastapi_db
+   52  kubectl create secret generic db-credentials --from-literal=username=fastapi_user --from-literal=password=fastapi_pass --from-literal=dbname=fastapi_db
+   53  kubectl get secret db-credentials
+   54  kubectl describe secret db-credentials
+   55  ls
+   56  nano postgres-deployment.yaml 
+   57  nano fastapi-deployment.yaml 
+   58  cd ..
+   59  cd fastapi-k8s/
+   60  nano app.py
+   61  docker build -t fastapi-k8s:v11 .
+   62  docker save fastapi-k8s:v11 | sudo k3s ctr images import -
+   63  cd ..
+   64  cd k8s/
+   65  ls
+   66  nano fastapi-deployment.yaml 
+   67  kubectl apply -f fastapi-deployment.yaml 
+   68  kubectl apply -f postgres-deployment.yaml 
+   69  kubectl get pods -w
+   70  kubectl logs fastapi-76d867848c-pdxth
+   71  kubectl exce -it fastapi-76d867848c-pdxth -- env | grep DB_
+   72  kubectl exec -it fastapi-76d867848c-pdxth -- env | grep DB_
+   73  kubectl get pods -w
+   74  cd ..
+   75  cd fastapi-k8s/
+   76  nano app.py 
+   77  docker build -t fastapi-k8s:v12 .
+   78  docker save fastapi-k8s:v12 | sudo k3s ctr images import -
+   79  cd ..
+   80  cd k8s/
+   81  ls
+   82  nano fastapi-deployment.yaml
+   83  kubectl apply -f fastapi-deployment.yaml 
+   84  kubectl get pods -w
+   85  kubectl exec -it fastapi-556ff46ddb-9f4lg
+   86* 
+   87  kubectl logs fastapi-556ff46ddb-9f4lg
+   88  nano fastapi-deployment.yaml
+   89  nano fastapi-hpa.yaml
+   90  kubectl apply -f fastapi-deployment.yaml 
+   91  kubectl apply -f fastapi-hpa.yaml
+   92  nano fastapi-hpa.yaml
+   93  kubectl apply -f fastapi-hpa.yaml
+   94  nano fastapi-hpa.yaml
+   95  kubectl apply -f fastapi-hpa.yaml
+   96  kubectl get hpa
+   97  kubectl run -i --tty load-generator --rm --image=busybox:1.28 -- restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -0- http://fastapi; done"
+   98  kubectl run load-generator --rm -it --image=busybox:1.28 --restart=Never -- /bin/sh -c :while true; do wget -q -O- http://fastapi; usleep 1000; done"
+   99  kubectl run load-generator --rm -it --image=busybox:1.28 --restart=Never -- /bin/sh -c "while true; do wget -q -O- http://fastapi; usleep 1000; done"
+  100  kubectl run load-generator --rm -it --image=busybox:1.28 --restart=Never -- /bin/sh -c "while true; do wget -q -O- http://fastapi:8000; usleep 1000; done"
+  101  kubectl get svc
+  102  kubectl get pods
+  103  kubectl exec -it fastapi-576f46764-cxqd8 -- /bin/sh
+  104  cat /dev/urandom | gzip -9 > /dev/null
+  105  ls
+  106  nano k8s_learning_history.txt 
+  107  history > k8s_learning_history_hpa_secirity_key_09_04_2026

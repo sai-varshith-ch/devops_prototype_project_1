@@ -1,0 +1,109 @@
+    1  sudo apt update && sudo apt upgrade -y
+    2  curl -sfL https://get.k3s.io | sh -
+    3  sudo kubectl get nodes
+    4  sudo kubectl get pods -A
+    5  sudo kubectl create deployment nginx --image=nginx
+    6  sudo kubectl expose deployment nginx --type=NodePort --port=80
+    7  sudo kubectl get svc
+    8  ip addr show eth0
+    9  sudo kubectl get nodes
+   10  sudo kubectl get pods
+   11  sudo kubectl get pods -A
+   12  sudo apt update
+   13  sudo apt install docker.io -y
+   14  sudo usermod -aG docker $USER
+   15  exit
+   16  pwd
+   17  cd ~
+   18  mkdir project
+   19  cd project
+   20  cd ..
+   21  cd mkdir projects
+   22  mkdir projects
+   23  cd projects
+   24  mkdir fastapi-k8s
+   25  cd fastapi-k8s
+   26  cd ..
+   27  mkdir home
+   28  cd home
+   29  mkdir sai_varshith
+   30  cd sai_varshith/
+   31  mkdir projects
+   32  cd projects/
+   33  mkdir fastapi-k8s
+   34  cd fastapi-k8s/
+   35  pwd
+   36  cd ..
+   37  cd ~
+   38  cd projects
+   39  cd fastapi-k8s/
+   40  ls
+   41  pwd
+   42  docker --version
+   43  nano app.py
+   44  ls
+   45  nano requirements.txt
+   46  ls
+   47  nano Dockerfile
+   48  docker build -t fastapi-k8s:v1 .
+   49  sudo kubectl create deployment fastapi \ --image=fastapi-k8s:v1
+   50  sudo kubectl create deployment fastapi --image=fastapi-k8s:v1
+   51  sudo kubectl expose deployment fastapi --type=NodePort --port=8000
+   52  sudo kubectl get svc
+   53  sudo kubectl get pods
+   54  sudo kubectl describe pod $(sudo kubectl get pods -o name | grep fastapi)
+   55  sudo kubectl logs deployment/fastapi
+   56  docker save fastapi-k8s:v1 | sudo k3s ctr images import -
+   57  sudo kubectl rollout restart deployment fastapi
+   58  sudo kubectl get pods
+   59  sudo kubectl logs fastapi-987c4cc96-zld9c
+   60  nano Dockerfile
+   61  docker build -t fastapi-k8s:v1 .
+   62  docker save fastapi-k8s:v1 | sudo k3s ctr images import -
+   63  sudo kubectl rollout restart deployment fastapi
+   64  sudo kubectl get pods
+   65  sudo kubectl logs fastapi-596d454fb7-182ph
+   66  sudo kubectl logs fastapi-596d454fb7-l82ph
+   67  nano Dockerfile
+   68  docker build -t fastapi-k8s:v1 .
+   69  docker save fastapi-k8s:v1 | sudo k3s ctr images import -
+   70  sudo kubectl rollout restart deployment fastapi
+   71  sudo kubectl get pods
+   72  sudo kubectl logs fastapi-6577ffdf49-dkk55
+   73  nano Dockerfile
+   74  docker build -t fastapi-k8s:v1 .
+   75  docker save fastapi-k8s:v1 | sudo k3s ctr images import -
+   76  sudo kubectl get pods
+   77  sudo kubectl rollout restart deployment fastapi
+   78  sudo kubectl get pods
+   79  sudo kubectl get all
+   80  cd ..
+   81  mkdir k8s
+   82  cd k8s
+   83  nano fastapi-deployment.yaml
+   84  nano fastapi-service.yaml
+   85  sudo kubectl delete deployment fastapi
+   86  sudo kubectl delete service fastapi
+   87  sudo kubectl apply -f fastapi-deployment.yaml
+   88  sudo kubectl apply -f fastapi-service.yaml
+   89  docker save fastapi-k8s:v1 | sudo k3s ctr images import -
+   90  sudo kubectl get pods -w
+   91  kubectl get pods -A
+   92  kubectl get pods 
+   93  sudo kubectl get pods 
+   94  sudo kubectl get svc
+   95  nano fastapi-deployment.yaml
+   96  kubectl apply -f fastapi-deployment.yaml
+   97  sudo kubectl apply -f fastapi-deployment.yaml
+   98  nano fastapi-deployment.yaml
+   99  sudo kubectl apply -f fastapi-deployment.yaml
+  100  nano fastapi-deployment.yaml
+  101  sudo kubectl apply -f fastapi-deployment.yaml
+  102  sudo kubectl apply -f fastapi-deployment.yaml --dry-run=client
+  103  sudo kubectl apply -f fastapi-deployment.yaml
+  104  nano fastapi-deployment.yaml
+  105  sudo kubectl apply -f fastapi-deployment.yaml --dry-run=client
+  106  sudo kubectl apply -f fastapi-deployment.yaml
+  107  sudo kubectl get pods -w
+  108  curl http://172.24.227.240:30007/health
+  109  history > k8s_learning_history.txt
